@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard de Ventas - TechTrends</title>
+  <script>
+    // Load stylesheet with cache-busting so CSS changes are applied immediately
+    (function(){
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'styles.css?_=' + Date.now();
+      document.head.appendChild(l);
+    })();
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- PapaParse for CSV parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <!-- Google Fonts: Inter (Modern Data UI) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+  <header class="header">
+    <div class="brand">
+      <!-- Minimal typographic mark + name -->
+      <div class="brand-mark" aria-hidden>TT</div>
+      <div class="brand-text">
+        <h1>TechTrends</h1>
+        <p class="subtitle">Dashboard de análisis de ventas</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div>
+        <label for="fileInput">Cargar CSV de ventas</label>
+        <input id="fileInput" type="file" accept=".csv">
+        <button id="loadDefault">Usar dataset incluido</button>
+      </div>
+
+      <div class="filters">
+        <label>Desde <input id="dateFrom" type="date"></label>
+        <label>Hasta <input id="dateTo" type="date"></label>
+        <label>Producto
+          <select id="productSelect">
+            <option value="">Todos</option>
+          </select>
+        </label>
+        <button id="applyFilters">Aplicar filtros</button>
+        <button id="resetFilters">Reset</button>
+      </div>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="label">Ventas totales</div>
+        <div class="value" id="kpi-total-sales">$0</div>
+        <div class="trend" id="kpi-total-sales-trend"><span class="arrow"></span><span class="percentage"></span></div>
+      </div>
+      <div class="kpi">
+        <div class="label">Transacciones</div>
+        <div class="value" id="kpi-transactions">0</div>
+        <div class="trend" id="kpi-transactions-trend"><span class="arrow"></span><span class="percentage"></span></div>
+      </div>
+      <div class="kpi">
+        <div class="label">Producto top (cantidad)</div>
+        <div class="value" id="kpi-top-product">-</div>
+        <div class="trend" id="kpi-top-product-trend"><span class="arrow"></span><span class="percentage"></span></div>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="chart-card">
+        <h4>Ventas totales mensuales</h4>
+        <canvas id="chartMonthly"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h4>Top 5 productos (cantidad)</h4>
+        <canvas id="chartTopProducts"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h4>Métodos de pago</h4>
+        <canvas id="chartPayment"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h4>Ventas por país</h4>
+        <canvas id="chartByCountry"></canvas>
+      </div>
+    </section>
+
+    <section class="footer-note">
+      <p>CSV cargado desde: <span id="dataPath">(ninguno)</span></p>
+    </section>
+  </main>
+
+  </div>
+
+  <script type="module">
+    // Cargar el punto de entrada principal como un módulo ES6
+    (function(){
+      const s = document.createElement('script');
+      s.type = 'module';
+      s.src = 'js/main.js?_=' + Date.now();
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

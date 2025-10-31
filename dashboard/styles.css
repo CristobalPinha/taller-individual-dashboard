@@ -1,0 +1,280 @@
+/* Modern Data UI - Sales Dashboard
+   --------------------------------------
+   Palette:
+   - BG: #F2F4F7 (Light Bluish Gray)
+   - Cards: #FFFFFF (White)
+   - Text Primary: #2C3E50 (Dark Bluish Gray)
+   - Text Secondary: #7F8C8D (Medium Gray)
+   - Accent Primary: #3498DB (Electric Blue)
+   - Accent Secondary (Positive): #2ECC71 (Emerald Green)
+   - Accent Tertiary (Alert): #E74C3C (Brick Red)
+   - Borders/Neutrals: #D7DBDD (Light Silver Gray)
+   --------------------------------------
+   Typography: Inter
+*/
+
+:root {
+  /* Color Palette */
+  --bg-main: #F2F4F7;
+  --bg-card: #FFFFFF;
+  --text-primary: #2C3E50;
+  --text-secondary: #7F8C8D;
+  --accent-primary: #3498DB;
+  --accent-secondary: #2ECC71;
+  --accent-tertiary: #E74C3C;
+  --border-neutral: #D7DBDD;
+
+  /* Typography */
+  --font-main: 'Inter', sans-serif;
+  
+  /* Spacing & Layout */
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+
+  /* Borders & Shadows */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-card: 0px 4px 10px rgba(0, 0, 0, 0.08);
+  --transition: 200ms ease-in-out;
+}
+
+/* --- Base & Reset --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--bg-main);
+  font-family: var(--font-main);
+  color: var(--text-primary);
+  font-size: 16px; /* Base font size */
+}
+
+/* --- Main Layout --- */
+.app {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+.header {
+  margin-bottom: var(--space-xl);
+}
+
+.header h1 {
+  font-size: 32pt;
+  font-weight: 700; /* Bold */
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.header .subtitle {
+  font-size: 14pt;
+  font-weight: 400; /* Regular */
+  color: var(--text-secondary);
+}
+
+/* --- Controls & Filters --- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  background-color: var(--bg-card);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.controls > div {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.controls label {
+  font-size: 12pt;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.controls input,
+.controls select,
+.controls button {
+  font-family: var(--font-main);
+  font-size: 12pt;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: all var(--transition);
+}
+
+.controls input[type="date"],
+.controls select {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-neutral);
+  color: var(--text-primary);
+}
+
+.controls button {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Inactive Filter Button */
+#loadDefault, #resetFilters {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-neutral);
+  color: var(--text-primary);
+}
+#loadDefault:hover, #resetFilters:hover {
+  background-color: #e9edf1; /* Slightly darker bg */
+  border-color: #c8ced2;
+}
+
+/* Active/Primary Button */
+#applyFilters {
+  background: var(--accent-primary);
+  color: var(--bg-card);
+  border: 1px solid var(--accent-primary);
+}
+#applyFilters:hover {
+  background: #2A7FB9; /* Darker blue on hover */
+  border-color: #2A7FB9;
+}
+
+/* --- KPI Section --- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.kpi {
+  background-color: var(--bg-card);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.kpi .label {
+  font-size: 14pt;
+  font-weight: 400; /* Regular */
+  color: var(--text-secondary);
+}
+
+.kpi .value {
+  font-size: 48pt;
+  font-weight: 700; /* Bold */
+  color: var(--accent-primary);
+  line-height: 1;
+}
+
+.kpi .trend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 14pt;
+  font-weight: 600;
+}
+
+.kpi .trend .arrow {
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+}
+
+.kpi .trend.positive { color: var(--accent-secondary); }
+.kpi .trend.positive .arrow { border-bottom: 9px solid var(--accent-secondary); }
+
+.kpi .trend.negative { color: var(--accent-tertiary); }
+.kpi .trend.negative .arrow { border-top: 9px solid var(--accent-tertiary); }
+
+/* Specific KPI value colors */
+#kpi-total-sales { color: var(--accent-primary); }
+#kpi-transactions { color: var(--accent-secondary); }
+#kpi-top-product { font-size: 20pt; color: var(--text-primary); } /* Smaller font for text */
+
+
+/* --- Charts Section --- */
+.charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-lg);
+}
+
+.chart-card {
+  background-color: var(--bg-card);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.chart-card h4 {
+  font-size: 20pt;
+  font-weight: 600; /* Semi-Bold */
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+}
+
+/* --- Footer --- */
+.footer-note {
+  margin-top: var(--space-xl);
+  text-align: center;
+  font-size: 12pt;
+  color: var(--text-secondary);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1200px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .app {
+    padding: var(--space-lg);
+  }
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .controls > div {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .header h1 { font-size: 28pt; }
+  .kpi .value { font-size: 40pt; }
+  #kpi-top-product { font-size: 18pt; }
+}
+
+@media (max-width: 576px) {
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+  .header h1 { font-size: 24pt; }
+  .kpi .value { font-size: 36pt; }
+}
+
+/* --- Accessibility --- */
+*:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
